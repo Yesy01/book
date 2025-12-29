@@ -5,7 +5,7 @@ A simple in-browser library for adding, displaying, and managing books. Built wi
 ## Overview
 
 * Books are stored in a JavaScript array called `myLibrary`.
-* Each book is created with a constructor `Book` and is given a unique id using `crypto.randomUUID()` (with a simple fallback if not available).
+* Each book is created with a `Book` class and is given a unique id using `crypto.randomUUID()` (with a simple fallback if not available).
 * The UI is always rendered from the data in `myLibrary` — whenever the data changes, the page is re-rendered.
 * Users can:
 
@@ -16,7 +16,7 @@ A simple in-browser library for adding, displaying, and managing books. Built wi
 ## How it works
 
 1. Data model
-   There is a `Book` constructor that creates book objects with: id, title, author, number of pages, and a boolean for whether it has been read. The constructor’s prototype has a method to toggle the read status.
+   There is a `Book` class that creates book objects with: id, title, author, number of pages, and a boolean for whether it has been read. The class has a method to toggle the read status.
 
 2. Adding a book
    There is a function `addBookToLibrary(...)` that takes the form values, creates a new `Book` object, pushes it into `myLibrary`, and then calls the render function.

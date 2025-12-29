@@ -4,17 +4,19 @@ function makeId() {
   return (crypto && crypto.randomUUID) ? crypto.randomUUID() : `book-${Date.now()}-${Math.random()}`;
 }
 
-function Book(title, author, pages, hasRead) {
-  this.id = makeId();
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.hasRead = hasRead;
-}
+class Book {
+  constructor(title, author, pages, hasRead) {
+    this.id = makeId();
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.hasRead = hasRead;
+  }
 
-Book.prototype.toggleRead = function () {
-  this.hasRead = !this.hasRead;
-};
+  toggleRead() {
+    this.hasRead = !this.hasRead;
+  }
+}
 
 function addBookToLibrary(title, author, pages, hasRead) {
   const book = new Book(title, author, pages, hasRead);
